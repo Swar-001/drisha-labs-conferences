@@ -1,8 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 68 54">
-  <defs><linearGradient id="d" x1="0" x2=".8" y1="0" y2="1"><stop stop-color="#102957"/><stop offset=".7" stop-color="#144eae"/><stop offset="1" stop-color="#0377dd"/></linearGradient><linearGradient id="r" x1=".05" y1=".8" x2=".96" y2=".3"><stop stop-color="#1956eb"/><stop offset="1" stop-color="#00c3ea"/></linearGradient></defs>
-  <path fill="url(#d)" d="M9 4h24Q56 4 59 26Q39 10 15.5 28V15zM16 34l9-5v12q15 2 30-7Q49 50 32 50H10z"/>
-  <path fill="#205bd6" d="M14 33Q34 8 59 27q-24-10-45 6"/>
-  <circle fill="url(#r)" cx="40" cy="30" r="7"/><circle fill="#fff" cx="42" cy="28" r="2.3"/>
-  <path fill="url(#r)" d="M16 24C-8 37-3 56 28 47Q73 33 64 16Q65 30 30 41C6 49-2 42 16 24"/>
-  <path fill="#03a9ea" d="M56 5h4v4h-4zM61 1h3v3h-3z"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 104">
+  <title>Drisha Labs</title>
+  <path fill="#2459ee" fill-rule="evenodd" d="M2 3H50C72 3 88 20 88 42V49H75C68 49 64 54 64 60V83C64 94 54 101 42 101H2ZM23 23V82H40C52 82 61 73 61 59V43C61 31 54 23 42 23Z"/>
+  <path fill="#00adbe" d="M74 53H88V83H106V95C106 98.3 103.3 101 100 101H59C65 97 68 91 68 83V59C68 55.7 70.7 53 74 53Z"/>
 </svg>

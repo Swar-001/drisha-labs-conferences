@@ -15,7 +15,7 @@ header:before{left:19%;right:6%;bottom:-1%;top:-1%;background:url(assets/seasons
 header:after{background:linear-gradient(90deg,var(--night) 19%,var(--night) 28%,transparent 60%,transparent 68%,var(--night) 91%)}
 .identity{display:flex;flex-direction:column;gap:.7vh}
 .brand{font-size:2.8vh;font-weight:700;letter-spacing:-.03em;gap:.8vh;color:var(--accent)}
-.brand img{height:3.45vh;width:auto;filter:brightness(1.8)}
+.brand img{height:3.45vh;width:auto;filter:brightness(1.65) saturate(.85)}
 h1{font-size:min(5.65vh,3.55vw);line-height:1.08;letter-spacing:-.047em}
 .clock{text-align:right;display:grid;gap:.8vh;text-shadow:0 2px 8px #0b192c90}
 .clock strong{font-size:min(4.75vh,3vw);font-variant-numeric:tabular-nums;letter-spacing:-.035em}

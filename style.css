@@ -31,8 +31,8 @@ header{background:var(--paper);position:relative;z-index:1;border-bottom:1px sol
 .topbar,.prefs,nav,.summary,.tools,#view-tools,.toggle,#areas,.head,.meta,.bottom,footer .wrap,.modal-head,.cal-head,.modal-actions,.options,.weeks,.cells,.filters{display:flex;align-items:center}
 .topbar{height:74px;justify-content:space-between;gap:20px}
 .brand{font-size:1.45rem;font-weight:700;letter-spacing:-1.15px;gap:9px;white-space:nowrap}
-.brand img{width:47px;object-fit:contain}
-.dark .brand img{filter:brightness(1.65)}
+.brand img{width:38px;height:auto;object-fit:contain}
+.dark .brand img{filter:brightness(1.55) saturate(.85)}
 nav{gap:34px;height:100%}
 nav a{color:var(--muted);font-weight:600;font-size:.95rem;position:relative;height:100%}
 nav a svg{width:18px;height:18px}
@@ -223,7 +223,7 @@ body:has(dialog[open]){overflow:hidden}
 @media(max-width:850px){
   .prefs{gap:6px}
   .brand{font-size:1.24rem;gap:5px}
-  .brand img{width:40px}
+  .brand img{width:33px}
   nav{gap:19px}
   nav a{font-size:.91rem;gap:5px}
   nav a svg{display:none}
@@ -302,7 +302,7 @@ body:has(dialog[open]){overflow:hidden}
   footer .wrap{font-size:.84rem}
 }
 @media(max-width:420px){.summary{font-size:.8rem;gap:9px}.summary>span,#zone{gap:5px}.hero-copy{height:210px}.grid .card{padding:17px}.control svg{width:17px}.control{padding:0 9px}.sort{padding:0}#view-tools{gap:5px}.toggle button{width:30px}.stamp{width:57px;height:57px}.head{gap:11px}.due{font-size:.82rem}nav a{font-size:.87rem}.time{font-size:1.09rem}}
-@media(max-width:365px){.summary{font-size:.77rem}.separator,.sort svg:first-child{display:none}.sort select{padding-left:8px}.hero-copy{padding-top:22px}.brand{font-size:1.07rem}.brand img{width:34px}#upcoming:before{display:none}.prefs{gap:3px}#season{padding:0 6px}#season svg:last-child{display:none}.tools{column-gap:4px}.summary{gap:4px}#zone svg:first-child{display:none}nav a{font-size:.8rem}nav a svg{width:15px}}
+@media(max-width:365px){.summary{font-size:.77rem}.separator,.sort svg:first-child{display:none}.sort select{padding-left:8px}.hero-copy{padding-top:22px}.brand{font-size:1.07rem}.brand img{width:29px}#upcoming:before{display:none}.prefs{gap:3px}#season{padding:0 6px}#season svg:last-child{display:none}.tools{column-gap:4px}.summary{gap:4px}#zone svg:first-child{display:none}nav a{font-size:.8rem}nav a svg{width:15px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;scroll-behavior:auto!important}}
 .swatch[data-season=winter]{--slice:0%}
 .swatch[data-season=spring]{--slice:33.333%}
