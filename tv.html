@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en" data-season="winter">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Lab TV · Drisha Labs</title>
+  <meta name="description" content="An automatically scrolling display of conference submission dates for the lab. Times in IST.">
+  <meta name="theme-color" content="#091426">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/dm-700Bold.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="tv.css?v=2">
+  <script src="conferences.js?v=2" defer></script>
+  <script src="catalog.js?v=2" defer></script>
+  <script src="tv.js?v=2" defer></script>
+  <script src="weather.js?v=2" defer></script>
+</head>
+<body>
+  <main id="board">
+    <header>
+      <div class="identity">
+        <div class="brand"><img width="40" height="32" src="assets/mark.svg" alt="">Drisha Labs</div>
+        <h1>Conference Deadlines</h1>
+      </div>
+      <div class="clock"><strong id="time"></strong><span id="today"></span></div>
+    </header>
+    <div class="labels columns">
+      <span>Conference</span>
+      <span class="pre-label">Abstract / Reg.</span>
+      <span class="paper-label">Full paper</span>
+      <span class="left-label">Time left</span>
+    </div>
+    <section id="window" aria-label="Upcoming research deadlines in India Standard Time"><div id="track"></div></section>
+    <section class="watch" aria-label="A* conference watchlist">
+      <div class="watch-label"><span class="rank">A*</span> Watchlist</div>
+      <div id="watched"></div>
+    </section>
+    <footer>
+      <div class="position"><span class="indicator"></span><span id="position"></span></div>
+      <nav id="remote" aria-label="TV controls">
+        <button id="toggle" aria-keyshortcuts="Space"></button>
+        <button id="speed" aria-keyshortcuts="S" title="Scroll interval"></button>
+        <button id="rank" aria-keyshortcuts="A" aria-pressed="false">A* only</button>
+        <button id="season-mode" aria-keyshortcuts="T" title="Change the season"></button>
+        <button id="full" aria-keyshortcuts="F" title="Toggle full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg><span>Full screen</span></button>
+        <a href="./" id="exit" title="Back to the interactive tracker">Exit TV</a>
+      </nav>
+    </footer>
+    <div class="progress"><div id="progress"></div></div>
+    <div id="notice" role="status"></div>
+  </main>
+  <noscript>This display requires JavaScript. Enable it in the TV browser and reload.</noscript>
+</body>
+</html>

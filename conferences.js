@@ -1,4 +1,6 @@
-// Times include the official UTC offset. A bare date means no cutoff time was published.
+// Curated calls. A bare date has no published cutoff time.
+// Entries with a status belong to the A* watchlist. Their rounds can contain
+// separately labelled non-paper events, never estimated paper deadlines.
 const checkedOn = "2026-12-28";
 const conferences = [
   {
@@ -538,5 +540,284 @@ const conferences = [
     ],
     "note": "Two submission rounds in 2027 for the 2028 symposium. Submit an abstract before each full paper.",
     "keywords": "theory databases"
+  },
+  {
+    "id": "SIGGRAPH",
+    "area": "Graphics",
+    "name": "ACM SIGGRAPH Conference on Computer Graphics and Interactive Techniques",
+    "city": "Anaheim, USA",
+    "start": "2027-08-08",
+    "end": "2027-08-12",
+    "url": "https://s2027.siggraph.org/program/technical-papers/",
+    "rounds": [
+      [
+        {
+          "label": "Registration",
+          "date": "2027-01-21T22:00:00+00:00"
+        },
+        {
+          "label": "Paper",
+          "date": "2027-01-28T22:00:00+00:00"
+        }
+      ]
+    ],
+    "note": "Complete the submission form with the author list, title, abstract and topics first. The technical paper is due at 22:00 UTC. Complete uploads, conflicts and reviewer commitments by January 29 at 22:00 UTC.",
+    "keywords": "rendering animation computer graphics vision"
+  },
+  {
+    "id": "PODC",
+    "area": "Systems",
+    "name": "ACM Symposium on Principles of Distributed Computing",
+    "city": "Reykjavík, Iceland",
+    "start": "2027-06-21",
+    "end": "2027-06-25",
+    "url": "https://www.podc.org/podc2027/call-for-papers/",
+    "rounds": [
+      [
+        {
+          "label": "Abstract",
+          "date": "2027-02-02T23:59:00-12:00"
+        },
+        {
+          "label": "Paper",
+          "date": "2027-02-08T23:59:00-12:00"
+        }
+      ]
+    ],
+    "note": "Register the abstract before submitting the full paper. The call states that all submissions will be posted publicly.",
+    "keywords": "networking distributed algorithms"
+  },
+  {
+    "id": "EC",
+    "area": "Theory",
+    "name": "ACM Conference on Economics and Computation",
+    "city": "Chicago, USA",
+    "start": "2027-07-12",
+    "end": "2027-07-16",
+    "url": "https://ec27.sigecom.org/call-for-contributions-acm/papers/",
+    "rounds": [
+      [
+        {
+          "label": "Paper",
+          "date": "2027-02-04T23:59:00-12:00"
+        }
+      ]
+    ],
+    "note": "Submit the paper and its two-page summary together.",
+    "keywords": "economics game theory mechanism design"
+  },
+  {
+    "id": "KR",
+    "area": "Artificial Intelligence",
+    "name": "International Conference on Principles of Knowledge Representation and Reasoning",
+    "city": "Buenos Aires, Argentina",
+    "start": "2027-09-18",
+    "end": "2027-09-24",
+    "url": "https://kr.org/KR2027/call_main_track.html",
+    "rounds": [
+      [
+        {
+          "label": "Abstract",
+          "date": "2027-04-23T23:59:00-12:00"
+        },
+        {
+          "label": "Paper",
+          "date": "2027-04-28T23:59:00-12:00"
+        }
+      ]
+    ],
+    "note": "The main track requires a title and abstract before the paper. Workshops run September 18–20, followed by the main conference on September 21–24.",
+    "keywords": "reasoning ai knowledge representation logic"
+  },
+  {
+    "id": "ICSE",
+    "area": "Software Engineering",
+    "name": "IEEE/ACM International Conference on Software Engineering",
+    "city": "Waikoloa, USA",
+    "start": "2028-04-29",
+    "end": "2028-05-07",
+    "url": "https://conf.researchr.org/track/icse-2028/icse-2028-papers",
+    "rounds": [
+      [
+        {
+          "label": "Abstract",
+          "date": "2027-06-23T23:59:59-12:00"
+        },
+        {
+          "label": "Paper",
+          "date": "2027-06-30T23:59:59-12:00"
+        }
+      ]
+    ],
+    "note": "The 2028 research track uses one submission cycle in 2027. The abstract is mandatory. The main conference runs May 3–5, 2028.",
+    "keywords": "software engineering hawaii"
+  },
+  {
+    "id": "NeurIPS",
+    "area": "Machine Learning",
+    "name": "Conference on Neural Information Processing Systems",
+    "city": "Europe",
+    "year": "2027",
+    "start": "",
+    "end": "",
+    "url": "https://neurips.cc/Conferences/FutureMeetings",
+    "note": "NeurIPS lists Europe for 2027. The host city and main-track submission dates are not confirmed.",
+    "keywords": "nips neural networks deep learning ai ml",
+    "tile": 29,
+    "status": "pending",
+    "rounds": []
+  },
+  {
+    "id": "CVPR",
+    "area": "Computer Vision",
+    "name": "IEEE/CVF Conference on Computer Vision and Pattern Recognition",
+    "city": "Seattle, USA",
+    "year": "2027",
+    "start": "2027-06-20",
+    "end": "2027-06-24",
+    "url": "https://cvpr.thecvf.com/Conferences/2027/Dates",
+    "note": "The main paper deadline was November 16, 2026 AoE. The separate tutorial call accepts proposals for courses, not research papers.",
+    "keywords": "vision cv ai tutorials",
+    "tile": 20,
+    "status": "closed",
+    "closedOn": "2026-11-16",
+    "rounds": [
+      [
+        {
+          "label": "Tutorial proposals",
+          "date": "2027-01-11T23:59:00-08:00"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "ICLR",
+    "area": "Machine Learning",
+    "name": "International Conference on Learning Representations",
+    "city": "San Francisco, USA",
+    "year": "2027",
+    "start": "2027-04-26",
+    "end": "2027-04-30",
+    "url": "https://iclr.cc/Conferences/2027/Dates",
+    "note": "The main-track paper call has closed. Each workshop sets its own contribution deadline.",
+    "keywords": "deep learning neural networks ai ml",
+    "tile": 27,
+    "status": "closed",
+    "closedOn": "2026-09-25",
+    "rounds": []
+  },
+  {
+    "id": "AAAI",
+    "area": "Artificial Intelligence",
+    "name": "AAAI Conference on Artificial Intelligence",
+    "city": "Montréal, Canada",
+    "year": "2027",
+    "start": "2027-02-16",
+    "end": "2027-02-23",
+    "url": "https://aaai.org/conference/aaai/aaai-27/",
+    "note": "The main-track submission window has ended. Other tracks have separate calls.",
+    "keywords": "ai agents reasoning",
+    "tile": 6,
+    "status": "closed",
+    "closedOn": "2026-07-28",
+    "rounds": []
+  },
+  {
+    "id": "EMNLP",
+    "area": "NLP",
+    "name": "Conference on Empirical Methods in Natural Language Processing",
+    "city": "Venue pending",
+    "year": "2027",
+    "start": "",
+    "end": "",
+    "url": "https://www.aclweb.org/portal/content/joint-call-workshops-proposals-2027",
+    "note": "The ACL joint workshop call mentions a tentative November meeting. A main-paper deadline has not been confirmed.",
+    "keywords": "language models natural language processing ai",
+    "tile": 30,
+    "status": "pending",
+    "rounds": []
+  },
+  {
+    "id": "ACM MM",
+    "area": "Multimedia",
+    "name": "ACM International Conference on Multimedia",
+    "city": "Hong Kong",
+    "year": "2027",
+    "start": "2027-11-08",
+    "end": "2027-11-12",
+    "url": "https://2027.acmmm.org/",
+    "note": "The event dates are available. The full paper cutoff has not yet been confirmed.",
+    "keywords": "acmmm mm multimedia multimodal vision video audio",
+    "tile": 18,
+    "status": "pending",
+    "rounds": []
+  },
+  {
+    "id": "ICRA",
+    "area": "Robotics",
+    "name": "IEEE International Conference on Robotics and Automation",
+    "city": "Seoul, South Korea",
+    "year": "2027",
+    "start": "2027-05-24",
+    "end": "2027-05-28",
+    "url": "https://2027.ieee-icra.org/announcements/call-for-technical-papers/",
+    "note": "The main paper call closed in September 2026. The organizer lists different days in the overview and timeline, so no exact cutoff is shown here.",
+    "keywords": "robots ai automation",
+    "tile": 4,
+    "status": "closed",
+    "rounds": []
+  },
+  {
+    "id": "CHI",
+    "area": "HCI",
+    "name": "ACM Conference on Human Factors in Computing Systems",
+    "city": "Pittsburgh, USA",
+    "year": "2027",
+    "start": "2027-05-10",
+    "end": "2027-05-14",
+    "url": "https://chi2027.acm.org/",
+    "note": "The research paper call has closed. Posters and interactive demos have a separate January deadline.",
+    "keywords": "human computer interaction interface design posters demos",
+    "tile": 28,
+    "status": "closed",
+    "closedOn": "2026-09-10",
+    "rounds": [
+      [
+        {
+          "label": "Posters and demos",
+          "date": "2027-01-21T23:59:00-12:00"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "ICDM",
+    "area": "Data Mining",
+    "name": "IEEE International Conference on Data Mining",
+    "city": "Brisbane, Australia",
+    "year": "2027",
+    "start": "2027-11-15",
+    "end": "2027-11-18",
+    "url": "https://icdm2027.org/dates/",
+    "note": "The organizer lists June 6, 2027 at 23:59 AoE as tentative. Check the call before planning around this date.",
+    "keywords": "data mining machine learning ml",
+    "tile": 26,
+    "status": "tentative",
+    "rounds": []
+  },
+  {
+    "id": "ECCV",
+    "area": "Computer Vision",
+    "name": "European Conference on Computer Vision",
+    "city": "Venue pending",
+    "year": "2028",
+    "start": "",
+    "end": "",
+    "url": "https://www.ecva.net/",
+    "note": "The 2028 edition is on the watchlist. No submission date or location is assumed.",
+    "keywords": "cv vision image",
+    "tile": 31,
+    "status": "pending",
+    "rounds": []
   }
 ];

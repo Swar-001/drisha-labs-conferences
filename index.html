@@ -9,9 +9,11 @@
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="preload" href="assets/dm-700Bold.woff" as="font" type="font/woff" crossorigin>
   <link rel="preload" href="assets/seasons.webp" as="image">
-  <link rel="stylesheet" href="style.css">
-  <script src="conferences.js" defer></script>
-  <script src="app.js" defer></script>
+  <link rel="stylesheet" href="style.css?v=2">
+  <script src="conferences.js?v=2" defer></script>
+  <script src="catalog.js?v=2" defer></script>
+  <script src="app.js?v=2" defer></script>
+  <script src="weather.js?v=2" defer></script>
 </head>
 <body>
   <a class="skip" href="#explore">Skip to conferences</a>
@@ -21,6 +23,7 @@
       <a href="#deadlines" data-tab="deadlines" aria-current="page"><i data-icon="compass"></i>Deadlines</a>
       <a href="#calendar" data-tab="calendar"><i data-icon="calendar"></i>Calendar</a>
       <a href="#saved" data-tab="saved"><i data-icon="bookmark"></i>Saved<span id="saved-count" hidden></span></a>
+      <a href="tv.html" class="tv-link"><i data-icon="tv"></i>Lab TV</a>
     </nav>
     <div class="prefs">
       <button id="season" class="control" aria-haspopup="dialog" title="Choose season"></button>
@@ -60,6 +63,7 @@
       </div>
       <div id="areas" role="group" aria-label="Filter by research area"></div>
       <div id="active-filters"></div>
+      <section id="watch" hidden aria-label="A* watchlist"></section>
       <p id="status" class="sr" aria-live="polite"></p>
       <section id="result" aria-label="Conferences"></section>
       <noscript>Enable JavaScript to see submission dates and calendar tools.</noscript>

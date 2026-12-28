@@ -3,6 +3,8 @@ const $ = selector => document.querySelector(selector);
 const $$ = selector => Array.from(document.querySelectorAll(selector));
 const html = document.documentElement;
 const icons = {
+  tv:'<rect x="2" y="4" width="20" height="14" rx="2.5"/><path d="M8 21h8M12 18v3"/>',
+  star:'<path d="M12 2.7 15 8.6l6.5 1-4.7 4.5 1.1 6.4-5.9-3.1-5.9 3.1 1.1-6.4-4.7-4.5 6.5-1z"/>',
   compass:'<circle cx="12" cy="12" r="9.5"/><path d="m16 8-2.5 5.5L8 16l2.5-5.5z"/>',
   calendar:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18"/>',
   add:'<path d="M20 11V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h7M7 3v4m9-4v4M3 10h17m-2 4v8m-4-4h8"/>',
@@ -29,9 +31,8 @@ const icons = {
 };
 function icon(key){return '<svg aria-hidden="true" viewBox="0 0 24 24">'+icons[key]+'</svg>'}
 $$("[data-icon]").forEach(el=>el.outerHTML=icon(el.dataset.icon));
-const colors = {"Artificial Intelligence":"#4071e5","Machine Learning":"#8a57dd","Computer Vision":"#0aa28c",NLP:"#995ad9",Robotics:"#e47935","Data Mining":"#db5298",Systems:"#1683cd",Security:"#d8505a","Software Engineering":"#5970b8",Theory:"#4a9466",Databases:"#3478a2","Information Retrieval":"#bb6e1a",HCI:"#bf588f"};
+const colors = {"Artificial Intelligence":"#4071e5","Machine Learning":"#8a57dd","Computer Vision":"#0aa28c",NLP:"#995ad9",Robotics:"#e47935","Data Mining":"#db5298",Systems:"#1683cd",Security:"#d8505a","Software Engineering":"#5970b8",Theory:"#4a9466",Databases:"#3478a2","Information Retrieval":"#bb6e1a",HCI:"#bf588f",Graphics:"#3469cc",Multimedia:"#a261be"};
 const areas=Object.keys(colors);
-const tile = {ACL:0,IJCAI:1,ICDCS:2,ISSTA:3,SIGMOD:4,ICML:5,LICS:6,SIGIR:7,KDD:7,"USENIX Security":8,VLDB:9,COLT:10,SIGCOMM:11,SAIS:12,ICALP:13,MICCAI:14,UAI:15,IROS:16,ASE:17,ICCV:18,UIST:19,PODS:4};
 const seasons=["winter","spring","summer","autumn"];
 const zones={IST:["Asia/Kolkata","India Standard Time","UTC+5:30"],Local:[Intl.DateTimeFormat().resolvedOptions().timeZone||"UTC","Device local time",""],UTC:["UTC","Coordinated Universal Time","UTC+0"],AoE:["Etc/GMT+12","Anywhere on Earth","UTC−12"],PT:["America/Los_Angeles","Pacific Time","US"],ET:["America/New_York","Eastern Time","US"],CET:["Europe/Paris","Central European Time","Paris"],JST:["Asia/Tokyo","Japan Standard Time","UTC+9"]};
 function read(key,fallback){try{return JSON.parse(localStorage.getItem("drisha."+key))??fallback}catch{return fallback}}
@@ -42,6 +43,7 @@ let season=choice("season",["auto",...seasons],"auto"),dark=read("dark",false);
 let zone=choice("zone",Object.keys(zones),"IST"),layout=choice("layout",["grid","list"],"grid");
 const getTab=()=>["saved","calendar"].includes(location.hash.slice(1))?location.hash.slice(1):"deadlines";
 let tab=getTab(),area="",days="",country="",stage="",showPast=false,savedOnly=false;
+let onlyStars=false,watchOpen=false;
 let month="",visibleEvents=[],toastTimer,updateAt=0;
 const modal=$("#modal"),result=$("#result"),dayMs=86400000;
 const cap=s=>s[0].toUpperCase()+s.slice(1);
@@ -49,7 +51,6 @@ const pad=n=>String(n).padStart(2,"0");
 const clean=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim();
 const fmt=(date,opts,tz="UTC")=>new Intl.DateTimeFormat("en-US",{timeZone:tz,...opts}).format(new Date(date));
 const fullDate=d=>fmt(d,{month:"short",day:"numeric",year:"numeric"});
-const nameOf=c=>c.id+" "+c.start.slice(0,4);
 function isoDay(ms){
   const a=new Intl.DateTimeFormat("en-CA",{timeZone:zones[zone][0],year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(ms);
   const parts=Object.fromEntries(a.map(p=>[p.type,p.value]));
@@ -63,34 +64,20 @@ function exact(e,year=false){
 }
 function original(e){
   if(e.bare)return "Cutoff time not announced";
-  const offset=e.date.slice(19),name={"-12:00":"AoE (UTC−12)","-08:00":"Pacific (UTC−8)","+02:00":"Vienna (UTC+2)"}[offset]||offset;
-  return fullDate(e.date.slice(0,10))+" · "+e.date.slice(11,16)+" "+name;
+  const offset=e.date.slice(19),name={"+00:00":"UTC","-12:00":"AoE (UTC−12)","-08:00":"Pacific (UTC−8)","+02:00":"Vienna (UTC+2)"}[offset]||offset;
+  return fullDate(e.date.slice(0,10))+" · "+e.date.slice(11,e.date.slice(17,19)==="00"?16:19)+" "+name;
 }
 function range(c){
+  if(!c.start)return "Dates TBA";
   const from=fmt(c.start,{month:"short",day:"numeric"}), same=c.start.slice(0,7)===c.end.slice(0,7);
   return from+"–"+(same?parseInt(c.end.slice(-2)):fmt(c.end,{month:"short",day:"numeric"}))+", "+c.end.slice(0,4);
 }
-for(const [index,c] of conferences.entries()){
-  c.index=index;c.key=c.id+"-"+c.start.slice(0,4);
+for(const c of conferences){
   c.country=c.city.split(", ").at(-1);
-  c.search=clean([nameOf(c),c.name,c.city,c.area,c.keywords].join(" "));
-  c.rounds.forEach((round,r)=>round.forEach((e,i)=>{
-    e.bare=e.date.length===10;
-    e.ms=Date.parse(e.date+(e.bare?"T23:59:59-12:00":""));
-    e.round=r;e.conf=index;e.key=c.key+"-"+r+"-"+i;
-  }));
-  c.events=c.rounds.flat();
+  c.search=clean([nameOf(c),c.name,c.city,c.area,c.keywords,c.star?"A*":""].join(" "));
 }
 const countries=[...new Set(conferences.map(c=>c.country))].sort();
 const areaName=a=>a==="Artificial Intelligence"?"AI":a;
-function selectRound(c,now){
-  // Prefer a round that still accepts new registrations. Previous rounds remain in details.
-  const round=c.rounds.find(r=>r[0].ms>now)||c.rounds.find(r=>r.at(-1).ms>now)||c.rounds.at(-1);
-  c.next=round.find(e=>e.ms>now)||round.at(-1);
-  c.paper=round.at(-1);
-  c.late=round[0].ms<=now&&round.at(-1).ms>now;
-  c.closed=c.events.at(-1).ms<=now;
-}
 function applyTheme(){
   let active=season==="auto"?seasons[Math.floor(((new Date().getMonth()+1)%12)/3)]:season;
   html.dataset.season=active;
@@ -107,10 +94,6 @@ function toast(msg){
   toastTimer=setTimeout(()=>t.classList.remove("show"),2800);
 }
 function badge(c){return '<span class="tag" style="--color:'+colors[c.area]+'">'+c.area+'</span>'}
-function stamp(c){
-  const n=tile[c.id]??0;
-  return '<span class="stamp" aria-hidden="true" style="--x:'+((n%5+.02)/4.08*100)+'%;--y:'+((Math.floor(n/5)+.016)/3.064*100)+'%"></span>';
-}
 function meta(c){return '<div class="meta"><span>'+icon("pin")+c.city+'</span><span>'+icon("calendar")+range(c)+'</span></div>'}
 function book(c){
   let on=saved.has(c.key),title=on?"Remove "+nameOf(c)+" from saved":"Save "+nameOf(c);
@@ -137,7 +120,7 @@ function card(c){
   return `<article class="card">
     <div class="head">${stamp(c)}<div class="identity">
       <h2><button data-open="${c.index}" aria-label="View ${nameOf(c)} deadlines">${nameOf(c)}</button></h2>
-      ${badge(c)}</div>${book(c)}</div>
+      ${badge(c)}${rankBadge(c)}</div>${book(c)}</div>
     <p class="desc">${c.name}</p>
     ${meta(c)}
     <div class="bottom"><div>
@@ -145,6 +128,27 @@ function card(c){
       <div class="due">${e.label} · ${exact(e,true)}${note}</div>
     </div><button class="icon-btn add" data-add="${c.index}" aria-label="Add ${nameOf(c)} deadlines to calendar" title="Add deadlines to calendar">${icon("add")}</button></div>
   </article>`;
+}
+function watchCard(c){
+  const extra=c.next?c.next.label+" · "+exact(c.next):c.closedOn?"Closed "+fullDate(c.closedOn)+" AoE":c.status==="pending"?"Awaiting the official call":"Check the official call";
+  return `<article class="card watch-card">
+    <div class="head">${stamp(c)}<div class="identity">
+      <h2><button data-open="${c.index}" aria-label="View ${nameOf(c)} deadlines">${nameOf(c)}</button></h2>
+      ${badge(c)}${rankBadge(c)}</div>${book(c)}</div>
+    <p class="desc">${c.name}</p>${meta(c)}
+    <div class="bottom"><div><strong>${watchState(c)}</strong><div class="due">${extra}</div></div>
+    ${c.next?'<button data-add="'+c.index+'" class="icon-btn add" aria-label="Add '+c.id+' '+c.next.label+' to calendar">'+icon("add")+'</button>':""}</div>
+  </article>`;
+}
+function renderWatch(watch,expanded){
+  const box=$("#watch");
+  box.hidden=!watch.length;
+  if(box.hidden){box.innerHTML="";return}
+  const preview=watch.slice(0,2).map(c=>`<button data-open="${c.index}" class="watch-item">${stamp(c)}<span><b>${nameOf(c)}</b><small>${watchState(c)}</small></span></button>`).join("");
+  box.innerHTML=`<div class="watch-bar"><h2>${icon("star")} A* watchlist</h2>
+    ${expanded?"":preview}
+    ${expanded?"":`<button id="toggle-watch" aria-expanded="${watchOpen}" aria-controls="watch-cards">${watchOpen?"Collapse":"View all "+watch.length}${icon("down")}</button>`}
+  </div><div class="${layout}" id="watch-cards" ${expanded||watchOpen?"":"hidden"}>${expanded||watchOpen?watch.map(watchCard).join(""):""}</div>`;
 }
 function updateCount(){
   $("#saved-count").hidden=!saved.size;
@@ -160,19 +164,20 @@ function toggleBook(c){
   toast(stored?nameOf(c)+(on?" saved":" removed from saved"):"Browser storage is off. Changes will last for this visit.");
 }
 function renderArea(){
-  const width=$("#areas").clientWidth;
+  const width=$("#areas").clientWidth-98;
   const n=window.innerWidth<=720?7:width>=1160?8:width>=1060?7:width>=947?6:width>=819?5:width>=720?4:3;
   $("#search").placeholder=window.innerWidth<=850?"Search conferences or topics…":"Search conferences, topics, or locations…";
   const list=["",...areas.slice(0,n)];
   if(!list.includes(area))list[list.length-1]=area;
   $("#areas").innerHTML=list.map(a=>`<button class="chip" data-area="${a}" aria-pressed="${area===a}">${a?'<span class="dot" style="--color:'+colors[a]+'"></span>'+areaName(a):"All areas"}</button>`).join("")+
+    '<button class="chip rank-filter" aria-pressed="'+onlyStars+'" id="only-stars" title="Only ICORE 2026 A* conferences">'+icon("star")+'A* only</button>'+
     '<button class="chip" id="more" aria-haspopup="dialog">More '+icon("down")+'</button>';
 }
 function render(){
   const now=Date.now(),query=clean($("#search").value);
   conferences.forEach(c=>selectRound(c,now));
   updateAt=Math.min(...conferences.flatMap(c=>c.events.map(e=>e.ms)).filter(t=>t>now),now+30*60*1000);
-  const upcoming=conferences.filter(c=>!c.closed).length;
+  const upcoming=conferences.filter(c=>!c.status&&!c.closed).length;
   const count=tab==="saved"?conferences.filter(c=>saved.has(c.key)).length:upcoming;
   $("#upcoming").textContent=count+(tab==="saved"?" saved":" upcoming")+" conference"+(count===1?"":"s");
   $("#zone").innerHTML=icon("globe")+(zone==="Local"?"Local time":zone+" ("+zones[zone][2]+")")+icon("down");
@@ -189,11 +194,13 @@ function render(){
   $("#filter-count").hidden=!active.length;
   $("#filter-count").textContent=active.length;
   $("#active-filters").innerHTML=active.map(([k,v])=>`<button data-reset="${k}">${v} ${icon("close")}</button>`).join("");
-  const matches=c=>(!area||area===c.area)&&(!country||country===c.country)&&
+  const matches=c=>(!onlyStars||c.star)&&(!area||area===c.area)&&(!country||country===c.country)&&
      (!(tab==="saved"||savedOnly)||saved.has(c.key))&&(!query||query.split(/\s+/).every(word=>c.search.includes(word)));
-  const matchDeadline=e=>(!stage||(stage==="Paper"?e.label==="Paper":e.label!=="Paper"))&&(!days||e.ms>=now&&e.ms<=now+Number(days)*dayMs);
+  const matchDeadline=e=>(!stage||(stage==="Paper"?e.label==="Paper":["Registration","Enrollment","Abstract"].includes(e.label)))&&(!days||e.ms>=now&&e.ms<=now+Number(days)*dayMs);
   const confs=conferences.filter(matches);
-  let items=confs.filter(c=>(showPast||tab==="saved"||!c.closed)&&matchDeadline(shown(c)));
+  const watching=confs.filter(c=>c.status&&(!days&&!stage||c.next&&matchDeadline(c.next)));
+  renderWatch(tab==="calendar"?[]:watching,!!(query||area||country||days||stage||savedOnly||tab==="saved"));
+  let items=confs.filter(c=>!c.status&&(showPast||tab==="saved"||!c.closed)&&matchDeadline(shown(c)));
   const sort=$("#sort").value;
   items.sort((a,b)=>sort==="name"?a.id.localeCompare(b.id):sort==="event"?a.start.localeCompare(b.start):Number(a.closed)-Number(b.closed)||shown(a).ms-shown(b).ms||a.id.localeCompare(b.id));
   result.className=tab==="calendar"?"":layout;
@@ -201,8 +208,8 @@ function render(){
     visibleEvents=confs.flatMap(c=>c.events).filter(e=>matchDeadline(e)&&(showPast||e.ms>now)).sort((a,b)=>a.ms-b.ms);
     renderCalendar();
   }else{
-    result.innerHTML=items.length?items.map(card).join(""):empty();
-    $("#status").textContent=items.length+" matching conference"+(items.length===1?"":"s");
+    result.innerHTML=items.length?items.map(card).join(""):watching.length?"":empty();
+    const total=items.length+watching.length;$("#status").textContent=total+" matching conference"+(total===1?"":"s");
     clocks();
   }
 }
@@ -266,8 +273,9 @@ function details(c){
       </div>${now<e.ms?`<button class="icon-btn add" data-single="${e.key}" aria-label="Download ${e.label} deadline" title="Download calendar file">${icon("add")}</button>`:""}</div>`).join("");
   }).join("");
   openDialog(nameOf(c),`<div class="modal-conf">
-    <div class="head">${stamp(c)}<div class="identity">${c.name}<br>${badge(c)}</div>${book(c)}</div>
+    <div class="head">${stamp(c)}<div class="identity">${c.name}<br>${badge(c)}${rankBadge(c)}</div>${book(c)}</div>
     ${meta(c)}
+    ${c.status?'<p class="info"><strong>'+watchState(c)+'</strong>'+(c.closedOn?" · "+fullDate(c.closedOn)+" AoE":"")+'</p>':""}
     <div class="milestones">${rounds}</div><p class="info">${c.note}</p>
     <div class="more-links">${c.closed?"":`<button class="control" data-add="${c.index}">${icon("add")}Add to calendar</button>`}
     <a class="action" href="${c.url}" target="_blank" rel="noopener noreferrer">${icon("link")}Official dates</a></div>
@@ -285,7 +293,7 @@ function showFilters(){
     </div><div class="modal-actions"><button class="bare" type="button" data-clear>Reset filters</button><button class="action" type="submit">Apply filters</button></div></form>`);
 }
 function clearFilters(search=false){
-  area=country=days=stage=month="";savedOnly=showPast=false;
+  area=country=days=stage=month="";onlyStars=watchOpen=false;savedOnly=showPast=false;
   if(search)$("#search").value="";
 }
 function chooseDates(events,title,group=false){
@@ -338,11 +346,24 @@ function download(events){
 }
 
 $("#theme").onclick=()=>{dark=!dark;save("dark",dark);applyTheme()};
-$("#season").onclick=()=>options("Seasonal theme","season",["auto",...seasons],season,s=>s==="auto"?icon("calendar")+"Automatic":'<span class="swatch" data-season="'+s+'"></span>'+cap(s),"Automatic follows Northern Hemisphere seasons. Your choice is saved on this device.");
+$("#season").onclick=()=>{options("Seasonal theme","season",["auto",...seasons],season,s=>s==="auto"?icon("calendar")+"Automatic":'<span class="swatch" data-season="'+s+'"></span>'+cap(s),"Automatic follows Northern Hemisphere seasons. Your choice is saved on this device.");
+  if(!window.labWeather)return;
+  const toggle=document.createElement("button");
+  toggle.className="motion-control control";
+  const update=()=>{
+    const on=window.labWeather.isOn();
+    toggle.textContent="Seasonal animation · "+(on?"On":"Off");
+    toggle.setAttribute("aria-pressed",on);
+  };
+  toggle.onclick=()=>{window.labWeather.toggle();update()};
+  update();modal.appendChild(toggle);
+  modal.insertAdjacentHTML("beforeend",'<p class="info">Tap the landscape to stir the snow, petals, fireflies or leaves.</p>');
+};
 $("#zone").onclick=()=>options("Deadline time zone","zone",Object.keys(zones),zone,z=>zones[z][1]+" · "+(z==="Local"?zones[z][0]:z),"Submission times change with your selection. Conference dates stay local to the host city.");
 $("#filter").onclick=showFilters;
 $("#sources").onclick=()=>openDialog("About the deadlines",`
   <p class="info">Drisha Labs tracks selected research paper calls in computer science and AI. Dates were checked against the organizers’ pages on ${fullDate(checkedOn)}. Open a conference and choose Official dates for changes or additional requirements.</p>
+  <p class="info">A* badges use the <a href="${rankUrl}" target="_blank" rel="noopener noreferrer" style="text-decoration:underline">ICORE 2026 conference rankings</a>. The watchlist separates closed and unconfirmed paper calls from upcoming submissions. Separate tracks, such as tutorials, appear by name in the calendar.</p>
   <p class="info">The default countdown shows the next step for new submissions, including abstract registration when required. For rolling calls, open the conference to see every listed round. Switching the sort to Paper date shows full-paper countdowns.</p>
   <p class="info">End-of-day Anywhere on Earth (AoE) dates use 23:59 UTC−12. A date without a published time has no countdown. Calendar exports are snapshots. Saved conferences and preferences stay in this browser.</p>`);
 $("#export").onclick=()=>chooseDates(visibleEvents,"Export calendar",true);
@@ -353,6 +374,10 @@ window.addEventListener("hashchange",()=>{
 });
 window.addEventListener("resize",renderArea);
 document.addEventListener("keydown",ev=>{
+  if((ev.key==="m"||ev.key==="M")&&!ev.ctrlKey&&!ev.altKey&&!ev.metaKey&&!modal.open&&document.activeElement!==$("#search")&&window.labWeather){
+    if(!ev.repeat)toast(window.labWeather.toggle()?"Seasonal animation on":"Seasonal animation off");
+    return;
+  }
   if(ev.key==="/"&&!modal.open&&document.activeElement!==$("#search")&&!ev.metaKey&&!ev.ctrlKey&&!ev.altKey){
     ev.preventDefault();$("#search").focus();
   }
@@ -381,6 +406,8 @@ document.addEventListener("click",ev=>{
   if("single" in d){download([conferences.flatMap(c=>c.events).find(e=>e.key===d.single)]);return}
   if("view" in d){layout=d.view;save("layout",layout);render();return}
   if("area" in d){area=d.area;month="";render();$('#areas [aria-pressed=true]').focus({preventScroll:true});return}
+  if(b.id==="only-stars"){onlyStars=!onlyStars;month="";render();$("#only-stars").focus({preventScroll:true});return}
+  if(b.id==="toggle-watch"){watchOpen=!watchOpen;render();$("#toggle-watch").focus({preventScroll:true});return}
   if(b.id==="more"){options("Research areas","area",["",...areas],area,a=>a?'<span class="dot" style="--color:'+colors[a]+'"></span>'+a:"All areas");return}
   if("pick" in d){
     if(d.pick==="season"){season=d.val;save("season",season);applyTheme()}
