@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en" data-season="winter">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Conference Deadlines · Drisha Labs</title>
+  <meta name="description" content="Explore computer science and AI conference deadlines, view submission dates in your time zone, and save a personal research calendar.">
+  <meta name="theme-color" content="#f7f9fd">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/dm-700Bold.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="assets/seasons.webp" as="image">
+  <link rel="stylesheet" href="style.css">
+  <script src="conferences.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#explore">Skip to conferences</a>
+  <header><div class="wrap topbar">
+    <a class="brand" href="#deadlines" data-home><img src="assets/mark.svg" alt="" width="48" height="40">Drisha Labs</a>
+    <nav aria-label="Main navigation">
+      <a href="#deadlines" data-tab="deadlines" aria-current="page"><i data-icon="compass"></i>Deadlines</a>
+      <a href="#calendar" data-tab="calendar"><i data-icon="calendar"></i>Calendar</a>
+      <a href="#saved" data-tab="saved"><i data-icon="bookmark"></i>Saved<span id="saved-count" hidden></span></a>
+    </nav>
+    <div class="prefs">
+      <button id="season" class="control" aria-haspopup="dialog" title="Choose season"></button>
+      <button id="theme" class="icon-btn" aria-label="Use dark mode"><i data-icon="moon"></i></button>
+    </div>
+  </div></header>
+  <main>
+    <section class="hero" aria-labelledby="headline">
+      <div class="landscape" aria-hidden="true"></div>
+      <div class="wrap hero-copy">
+        <div class="eyebrow">Computer Science &amp; AI</div>
+        <h1 id="headline">Conference Deadlines</h1>
+        <div class="summary"><span id="upcoming"></span><span class="separator"></span>
+          <button id="zone" aria-haspopup="dialog" title="Change deadline time zone"></button>
+        </div>
+      </div>
+    </section>
+    <div id="explore" class="wrap" tabindex="-1">
+      <div class="tools">
+        <div class="field" role="search">
+          <i data-icon="search"></i>
+          <input type="search" aria-label="Search conferences" id="search" placeholder="Search conferences, topics, or locations…" autocomplete="off">
+          <kbd>/</kbd>
+        </div>
+        <button id="filter" class="control" aria-haspopup="dialog"><i data-icon="sliders"></i>Filters<span id="filter-count" hidden></span></button>
+        <div class="spacer"></div>
+        <div id="view-tools">
+          <label class="control sort"><i data-icon="sort"></i><select id="sort" aria-label="Sort conferences">
+            <option value="next">Deadline</option><option value="name">Name A–Z</option>
+            <option value="event">Event date</option><option value="paper">Paper date</option></select><i data-icon="down"></i></label>
+          <div class="toggle" role="group" aria-label="Layout">
+            <button data-view="grid" title="Grid view" aria-label="Grid view" aria-pressed="true"><i data-icon="grid"></i></button>
+            <button data-view="list" title="List view" aria-label="List view" aria-pressed="false"><i data-icon="list"></i></button>
+          </div>
+        </div>
+        <button id="export" class="control" hidden><i data-icon="download"></i>Export calendar</button>
+      </div>
+      <div id="areas" role="group" aria-label="Filter by research area"></div>
+      <div id="active-filters"></div>
+      <p id="status" class="sr" aria-live="polite"></p>
+      <section id="result" aria-label="Conferences"></section>
+      <noscript>Enable JavaScript to see submission dates and calendar tools.</noscript>
+    </div>
+  </main>
+  <footer><div class="wrap"><span>© Drisha Labs</span><button id="sources"><i data-icon="info"></i>About the deadlines</button></div></footer>
+  <dialog id="modal" aria-labelledby="modal-title"></dialog>
+  <div id="toast" role="status"></div>
+</body>
+</html>
